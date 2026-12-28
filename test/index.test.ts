@@ -351,6 +351,22 @@ describe('calendar-base', () => {
     ]);
   });
 
+  it('should advance from week 52 to week 53 in December 2004', () => {
+    const calendar = new Calendar({ weekNumbers: true, weekStart: 1 });
+    const days = calendar.getCalendar(2004, 11).filter(Boolean);
+
+    expect(days[25]).toMatchObject({ day: 26, weekNumber: 52 });
+    expect(days[26]).toMatchObject({ day: 27, weekNumber: 53 });
+  });
+
+  it('should advance from week 53 to week 1 in January 2021', () => {
+    const calendar = new Calendar({ weekNumbers: true, weekStart: 1 });
+    const days = calendar.getCalendar(2021, 0).filter(Boolean);
+
+    expect(days[2]).toMatchObject({ day: 3, weekNumber: 53 });
+    expect(days[3]).toMatchObject({ day: 4, weekNumber: 1 });
+  });
+
   it('should return a valid Feb 1990', () => {
     const calendar = new Calendar();
     const calendarDays = calendar.getCalendar(1990, 1);
