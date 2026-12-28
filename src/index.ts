@@ -139,12 +139,8 @@ class Calendar {
       }
 
       if (currentDateObject && this.weekNumbers) {
-        if (currentWeekNumber === null) {
+        if (currentWeekNumber === null || currentDay === 1) {
           currentWeekNumber = Calendar.calculateWeekNumber(currentDateObject);
-        } else if (currentDay === 1 && currentWeekNumber === 52) {
-          currentWeekNumber = 1;
-        } else if (currentDay === 1) {
-          currentWeekNumber++;
         }
         currentDateObject.weekNumber = currentWeekNumber;
       }
